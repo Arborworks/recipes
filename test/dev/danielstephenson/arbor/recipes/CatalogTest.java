@@ -48,14 +48,14 @@ public final class CatalogTest {
 
         // settings: a lookup with defaults
         Settings s = new Settings((k, d) -> d);
-        check(s.virtualResults && s.unlock == Settings.Unlock.JOIN && Catalog.ALL.stream().allMatch(s::enabled), "defaults: all on, virtual results, unlock on join");
-        Settings off = new Settings((k, d) -> k.equals("recipe.cobweb.enabled") ? "false" : k.equals("unlock") ? " NONE " : k.equals("virtualResults") ? "false" : d);
+        check(!s.virtualResults && s.unlock == Settings.Unlock.JOIN && Catalog.ALL.stream().allMatch(s::enabled), "defaults: all on, plain results, unlock on join");
+        Settings off = new Settings((k, d) -> k.equals("recipe.cobweb.enabled") ? "false" : k.equals("unlock") ? " NONE " : k.equals("virtualResults") ? "true" : d);
         check(!off.enabled(Catalog.find("cobweb").get()) && off.enabled(Catalog.find("string").get()), "one recipe can be switched off");
-        check(off.unlock == Settings.Unlock.NONE && !off.virtualResults, "unlock none and plain results");
+        check(off.unlock == Settings.Unlock.NONE && off.virtualResults, "unlock none and marked results");
         Settings junk = new Settings((k, d) -> "banana");
-        check(junk.virtualResults && junk.unlock == Settings.Unlock.JOIN && junk.enabled(Catalog.ALL.get(0)), "bad values fall back to the defaults");
+        check(!junk.virtualResults && junk.unlock == Settings.Unlock.JOIN && junk.enabled(Catalog.ALL.get(0)), "bad values fall back to the defaults");
         Settings nul = new Settings((k, d) -> null);
-        check(nul.virtualResults && nul.enabled(Catalog.ALL.get(0)), "a missing value falls back to the default");
+        check(!nul.virtualResults && nul.enabled(Catalog.ALL.get(0)), "a missing value falls back to the default");
 
         // text
         check(Describe.itemName("minecraft:iron_nugget").equals("Iron Nugget"), "item names are readable");

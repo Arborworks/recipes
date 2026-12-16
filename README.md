@@ -43,12 +43,12 @@ Shapes are shown with `/recipes info <name>`. Costs:
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `recipe.<name>.enabled` | `true` | Switch one recipe off. Needs a restart. |
-| `virtualResults` | `true` | Crafted items carry the mod's id mark (`recipes:<name>`). `false` gives plain vanilla items. |
+| `virtualResults` | `false` | `true`: crafted items carry the mod's id mark (`recipes:<name>`), so other tools can tell them apart; they then do not stack with the same item from the world. `false`: plain vanilla items. |
 | `unlock` | `join` | `join`: all recipes go into the recipe book on join. `none`: not at all (crafting still works). |
 
 ## No duplication, no gain loops
 
-A crafted item can never be the ingredient of one of these recipes (ingredients are vanilla items), and every way back
+Crafted items are treated like the same items from the world (also as ingredients), and every way back
 that the plain game offers (smelting chainmail into a nugget, 4 string into wool, 4 shards into prismarine) is priced
 in `Loops.java`. Every recipe costs more than it makes in that price list, and the mod refuses to add a recipe that
 does not. The unit tests check each recipe and a set of deliberately bad ones. See `docs/loop-scan.md`.
@@ -59,11 +59,10 @@ does not. The unit tests check each recipe and a set of deliberately bad ones. S
 - Lead, name tag, saddle and slime ball are left out: the plain game crafts them now.
 - `/mr list` is `/recipes list`, `/mr get` is `/recipes give` (operators only, 1 to 64). No `/mr` aliases.
 - Recipes also work in a crafter block (the game's own rule).
-- With `virtualResults` on, a crafted item does not stack with the same item from the world (the id mark differs).
 
 ## Removing the mod
 
-Crafted items stay valid: they are ordinary vanilla items, and the id mark is plain item data. The recipes disappear. The
+Crafted items stay valid: they are ordinary vanilla items (the optional id mark is plain item data). The recipes disappear. The
 game logs one `Missing data pack arbor/recipes` warning and one `unrecognized recipe` error per recipe a player knew, once.
 
 ## Check

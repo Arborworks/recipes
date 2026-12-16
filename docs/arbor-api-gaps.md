@@ -5,9 +5,9 @@ Things that are left out or only partly done because Arbor 0.8.0 has no public A
 1. **Switching a recipe on or off while running.** `Content.recipe` takes effect at server start (or on `/reload`), and there is
    no call to remove one. A changed `recipe.<name>.enabled` therefore needs a restart. A `Content.removeRecipe(id)` plus a
    config reload hook that may add recipes would fix it.
-2. **Stacking with the natural item.** A crafted result must carry the mod's id mark (the only way a virtual item can be
-   told apart), and the mark stops it stacking with an item of the same kind from the world. The config switch
-   `virtualResults=false` gives plain vanilla results instead (then the mod cannot tell its items from others). A recipe
+2. **Stacking with the natural item.** With `virtualResults=true` a crafted result carries the mod's id mark (the only way a virtual item can be
+   told apart), and the mark stops it stacking with an item of the same kind from the world. The default,
+   `virtualResults=false`, gives plain vanilla results instead (then the mod cannot tell its items from others). A recipe
    result flag "plain item, no mark" per recipe is not needed, but an ignore-for-stacking marker would help.
 3. **Unlocking by progress.** The plugin's recipes were always known. Here recipes are added to the recipe book on join
    (`Player.awardRecipes`). Vanilla unlocks a recipe when an ingredient is picked up (an advancement trigger); the API cannot

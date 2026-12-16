@@ -14,7 +14,7 @@ final class Settings {
 
     Settings(BiFunction<String, String, String> get) {
         this.get = get;
-        virtualResults = bool("virtualResults", true);
+        virtualResults = bool("virtualResults", false);
         String u = text("unlock", "join").strip().toLowerCase(Locale.ROOT);
         unlock = u.equals("none") ? Unlock.NONE : Unlock.JOIN;
     }

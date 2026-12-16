@@ -4,12 +4,12 @@
 #   JAVA_HOME=<jdk 25> MC_SERVER_JAR=<official server.jar> ARBOR_REPO=<arbor checkout> \
 #     ARBOR_SERVER_DIR=<empty folder with the accepted eula.txt> scripts/run-recipes-test.sh
 #
-# Run 1 (all recipes on): the data pack arbor/recipes is enabled, the bot joins and learns the 14 recipes, and a
+# Run 1 (all recipes on, virtualResults=true): the data pack arbor/recipes is enabled, the bot joins and learns the 14 recipes, and a
 #   player without permission cannot use /recipes give. /recipes list, info and unlock answer. A crafter makes
 #   chainmail boots from 4 iron nuggets (the stack carries the item's own id and is a vanilla chainmail boots), makes
 #   nothing from 3 nuggets, and makes 2 gunpowder from the shapeless recipe. An operator takes 2 boots with /recipes
 #   give; the bot's inventory is saved when the server stops.
-# Run 2 (cobweb switched off in the config): 13 recipes load, the saved boots are still in the bot's inventory,
+# Run 2 (cobweb switched off, plain results as by default): 13 recipes load, the saved boots are still in the bot's inventory,
 #   a crafter given the cobweb pattern makes nothing, /recipes give cobweb is refused, /recipes list says so.
 # Run 3 (mod removal): the same world on the plain game, no agent. The boots are ordinary chainmail boots (the id mark
 #   stays inside the item's custom data), the recipe pack is gone (vanilla's one-time warning and one error line per
@@ -81,7 +81,9 @@ on_exit() { # a failed run: keep the logs in ARBOR_FAIL_DIR (if set), then stop 
 }
 trap on_exit EXIT
 
-echo "---- run 1: all recipes on"
+echo "---- run 1: all recipes on, results marked with the mod's id"
+mkdir -p config
+printf 'virtualResults=true\n' > config/recipes.properties
 start_server console.log
 wait_for 'loaded: /recipes, 14 of 14 recipes added' 60
 wait_for 'Done (' 240
@@ -137,7 +139,7 @@ c "deop ArborBot"
 stop_server
 no_errors console.log
 
-echo "---- run 2: cobweb switched off, the saved boots still there"
+echo "---- run 2: cobweb switched off, plain results (the default), the saved boots still there"
 printf 'recipe.cobweb.enabled=false\n' > config/recipes.properties
 start_server console2.log
 wait_for 'loaded: /recipes, 13 of 14 recipes added' 60
@@ -161,6 +163,16 @@ for i in 0 2 4 6 8; do c "item replace block 0 100 0 container.$i with minecraft
 sleep 1
 nothing_crafted 'cobweb' 3 || { echo "a switched-off recipe crafted" >&2; exit 1; }
 echo "proof: a switched-off recipe does not craft"
+clear_crafter
+c "item replace block 0 100 0 container.0 with minecraft:coal"
+c "item replace block 0 100 0 container.1 with minecraft:flint"
+c "item replace block 0 100 0 container.2 with minecraft:sand"
+c "item replace block 0 100 0 container.3 with minecraft:sand"
+sleep 1
+crafted 'gunpowder' 15 || { echo "the crafter made no gunpowder" >&2; exit 1; }
+if grep -q arbor_id crafted.line; then echo "a plain result carries the id mark" >&2; cat crafted.line >&2; exit 1; fi
+clear_crafter
+echo "proof: by default a crafted item is a plain vanilla item"
 c "deop ArborBot"
 stop_server
 no_errors console2.log

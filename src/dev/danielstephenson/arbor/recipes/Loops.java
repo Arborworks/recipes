@@ -14,7 +14,7 @@ import java.util.Map;
  * plain game that can feed on a result ({@link #VANILLA}) must not make value. Then each step of any loop loses value
  * or keeps it, and a loop that starts and ends with the same items would need a step that gains: there is none.
  * A result that nothing converts further (a "sink") needs no value at all, because no loop can leave it.
- * Ingredients are only ever vanilla items: a virtual item cannot be an ingredient (the game matches by item).
+ * Values belong to the vanilla item, so this holds with plain results and with marked ones.
  */
 final class Loops {
     private Loops() { }
