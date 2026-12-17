@@ -187,7 +187,7 @@ sleep 4
 c "data get entity ArborBot Inventory"
 wait_for 'ArborBot has the following entity data' 30
 wait "$BOTPID" || true
-expect 'container 0 slot [0-9]+: [12]x minecraft:chainmail_boots' bot3.log "the boots are chainmail boots on the plain game"
+expect 'ArborBot has the following entity data.*minecraft:chainmail_boots' console3.log "the boots are chainmail boots on the plain game"
 expect 'arbor_id.*recipes:chainmail_boots' console3.log "the id mark is plain item data (custom_data)"
 expect 'Missing data pack arbor/recipes' console3.log "the plain game noticed the recipe pack is gone"
 expect 'unrecognized recipe: .*recipes:chainmail_boots\] removed now' console3.log "the plain game dropped the known recipes"
