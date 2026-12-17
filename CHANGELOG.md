@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0 (2026-12-17)
 
 - First port of the More-Recipes plugin by Dan's Plugins, written from its documentation: 14 crafting recipes for items the
   plain game 26.3 cannot craft (blaze rod, chainmail helmet/chestplate/leggings/boots, cobweb, diamond/golden/iron horse armor,
